@@ -6,6 +6,7 @@ import AdminLogin from '../admin/AdminLogin';
 import AdminStats from '../admin/AdminStats';
 import ArticleList from '../admin/ArticleList';
 import ArticleForm from '../admin/ArticleForm';
+import TaarifalLogo from '../components/ui/TaarifalLogo';
 import { LayoutDashboard, FileText, PlusCircle, Settings, LogOut } from 'lucide-react';
 
 const AdminPage = () => {
@@ -18,12 +19,12 @@ const AdminPage = () => {
   const { resetDatabase } = useArticleStore();
 
   useEffect(() => {
-    const auth = localStorage.getItem('pulse_admin_authed');
+    const auth = localStorage.getItem('taarifa_admin_authed');
     if (auth === 'true') setIsAuthenticated(true);
   }, []);
 
   const handleLogout = () => {
-    localStorage.removeItem('pulse_admin_authed');
+    localStorage.removeItem('taarifa_admin_authed');
     setIsAuthenticated(false);
   };
 
@@ -121,7 +122,7 @@ const AdminPage = () => {
     <div className="admin-dashboard">
       <aside className="admin-sidebar">
         <div className="sidebar-header">
-          <h2>Newsroom</h2>
+          <TaarifalLogo variant="dark" size="sm" showTagline />
         </div>
         
         <nav className="sidebar-nav">
@@ -224,9 +225,9 @@ const AdminPage = () => {
 
         .nav-btn.active {
           opacity: 1;
-          background-color: var(--brand);
-          color: white;
-          border-left: 4px solid #fff;
+          background-color: rgba(200, 16, 46, 0.08);
+          color: var(--brand);
+          border-left: 3px solid var(--brand);
         }
 
         .sidebar-footer {

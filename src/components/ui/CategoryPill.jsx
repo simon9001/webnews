@@ -7,18 +7,7 @@ const CategoryPill = ({ category }) => {
   return (
     <Link 
       to={`/category/${safeCategory}`}
-      className={`bg-${safeCategory}`}
-      style={{
-        display: 'inline-block',
-        color: '#FFFFFF',
-        textTransform: 'uppercase',
-        fontSize: '0.75rem',
-        fontWeight: '700',
-        padding: '0.2rem 0.5rem',
-        borderRadius: '2px',
-        letterSpacing: '0.05em',
-        fontFamily: 'var(--font-mono)'
-      }}
+      className={`cat-pill ${safeCategory}`}
       onClick={(e) => e.stopPropagation()}
     >
       {category}

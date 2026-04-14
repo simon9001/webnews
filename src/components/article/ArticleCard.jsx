@@ -53,6 +53,12 @@ const ArticleCard = ({ article, layout = 'grid', showSummary = true }) => {
           display: flex;
           flex-direction: column;
           height: 100%;
+          transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+        }
+
+        .article-card:hover {
+          transform: translateY(-4px);
+          box-shadow: var(--shadow-lg);
         }
 
         .card-link {
@@ -82,8 +88,8 @@ const ArticleCard = ({ article, layout = 'grid', showSummary = true }) => {
 
         .card-category-overlay {
           position: absolute;
-          top: 0.5rem;
-          left: 0.5rem;
+          bottom: 12px;
+          left: 12px;
           z-index: 10;
         }
 

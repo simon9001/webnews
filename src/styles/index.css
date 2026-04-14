@@ -1,131 +1,141 @@
-@import './typography.css';
-
 :root {
-  --brand: #C8102E;
-  --dark: #0D0D0D;
-  --mid: #1A1A2E;
-  --light: #F5F5F0;
-  --accent: #F4A300;
-  --muted: #6B6B6B;
-  --bg: #FFFFFF;
-  --surface: #FFFFFF;
-  --text: #111111;
-  --border: #EAEAEA;
-  --shadow: rgba(0, 0, 0, 0.05) 0px 4px 12px;
+  /* ── Brand ── */
+  --brand:          #C8102E;
+  --brand-dark:     #991020;
+  --brand-light:    #F7D0D5;
 
-  /* Category Colors */
-  --cat-business: #0057A8;
-  --cat-politics: #C8102E;
-  --cat-trending: #F4A300;
-  --cat-sports: #00843D;
+  /* ── Neutrals ── */
+  --dark:           #0D0D0D;
+  --dark-2:         #1A1A1A;
+  --dark-3:         #2A2A2A;
+  --mid:            #555555;
+  --muted:          #888888;
+  --border:         #E0E0E0;
+  --light:          #F5F5F0;
+  --white:          #FFFFFF;
+
+  /* ── Accent / Trending ── */
+  --gold:           #F4A300;
+  --gold-light:     #FEF3DC;
+
+  /* ── Category colours ── */
+  --cat-business:      #0057A8;
+  --cat-politics:      #C8102E;
+  --cat-trending:      #F4A300;
+  --cat-sports:        #00843D;
   --cat-entertainment: #8B2FC9;
-  --cat-technology: #00A3A1;
-  --cat-health: #E84E0F;
+  --cat-technology:    #00A3A1;
+  --cat-health:        #E84E0F;
+
+  /* ── Category light backgrounds (for pills/tags) ── */
+  --cat-business-bg:      #E6F0FA;
+  --cat-politics-bg:      #FCEAEC;
+  --cat-trending-bg:      #FEF3DC;
+  --cat-sports-bg:        #E6F5EC;
+  --cat-entertainment-bg: #F3E8FC;
+  --cat-technology-bg:    #E0F7F7;
+  --cat-health-bg:        #FEF0EB;
+
+  /* ── Surfaces ── */
+  --bg:             #F5F5F0;
+  --surface:        #FFFFFF;
+  --surface-2:      #F9F9F7;
+
+  /* ── Typography ── */
+  --text-primary:   #0D0D0D;
+  --text-secondary: #555555;
+  --text-muted:     #888888;
+
+  /* ── Reading progress bar ── */
+  --progress-bar:   #C8102E;
+
+  /* ── Shadows ── */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+
+  /* ── Transitions ── */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur: 200ms;
 }
 
-[data-theme='dark'] {
-  --bg: #0D0D0D;
-  --surface: #1A1A1A;
-  --text: #E8E8E8;
-  --muted: #9A9A9A;
-  --border: #2A2A2A;
-  --shadow: rgba(0, 0, 0, 0.5) 0px 4px 12px;
+/* ── DARK MODE OVERRIDES ── */
+[data-theme="dark"] {
+  --dark:           #F5F5F0;
+  --bg:             #0D0D0D;
+  --surface:        #1A1A1A;
+  --surface-2:      #222222;
+  --border:         #2A2A2A;
+  --text-primary:   #F0F0EC;
+  --text-secondary: #AAAAAA;
+  --text-muted:     #666666;
+  --light:          #1A1A1A;
+  --muted:          #666666;
 }
 
+/* ── GLOBAL RESET ── */
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 body {
   background-color: var(--bg);
-  color: var(--text);
-  font-family: 'Source Serif 4', serif;
-  line-height: var(--lh-body);
-  transition: background-color 0.3s ease, color 0.3s ease;
-  overflow-x: hidden;
+  color: var(--text-primary);
+  /* Typography handled in typography.css */
 }
 
 a {
+  color: inherit;
   text-decoration: none;
-  color: inherit;
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-ul {
-  list-style: none;
-}
-
-button, input, select, textarea {
-  font-family: inherit;
-  color: inherit;
-  background: transparent;
-  border: none;
-  outline: none;
 }
 
 button {
   cursor: pointer;
 }
 
-/* Base Layout utility */
 .container {
-  width: 100%;
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 1rem;
 }
 
-@media (min-width: 768px) {
-  .container {
-    padding: 0 2rem;
-  }
+/* ── CATEGORY PILL UTILITY CLASSES ── */
+.cat-pill {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  line-height: 1;
 }
+.cat-pill.business      { background: var(--cat-business-bg);      color: var(--cat-business); }
+.cat-pill.politics      { background: var(--cat-politics-bg);      color: var(--cat-politics); }
+.cat-pill.trending      { background: var(--cat-trending-bg);      color: var(--cat-trending); }
+.cat-pill.sports        { background: var(--cat-sports-bg);        color: var(--cat-sports); }
+.cat-pill.entertainment { background: var(--cat-entertainment-bg); color: var(--cat-entertainment); }
+.cat-pill.technology    { background: var(--cat-technology-bg);    color: var(--cat-technology); }
+.cat-pill.health        { background: var(--cat-health-bg);        color: var(--cat-health); }
 
-/* Utility Classes */
-.card-lift {
-  transition: transform 200ms ease, box-shadow 200ms ease;
-}
-.card-lift:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow);
-}
-
-.text-brand { color: var(--brand); }
-.text-muted { color: var(--muted); }
-.bg-brand { background-color: var(--brand); }
-
-/* Common UI */
-button.btn-primary {
+/* Buttons */
+.btn-primary {
   background: var(--brand);
   color: #fff;
+  border: none;
   padding: 0.75rem 1.5rem;
-  font-family: 'Playfair Display', serif;
-  font-weight: 700;
-  font-size: var(--text-md);
-  text-transform: uppercase;
   border-radius: 4px;
-}
-button.btn-primary:hover {
-  background: #a30c25;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  transition: background var(--dur) var(--ease);
 }
 
-/* Category borders */
-.border-l-business { border-left-color: var(--cat-business); }
-.border-l-politics { border-left-color: var(--cat-politics); }
-.border-l-trending { border-left-color: var(--cat-trending); }
-.border-l-sports { border-left-color: var(--cat-sports); }
-.border-l-entertainment { border-left-color: var(--cat-entertainment); }
-.border-l-technology { border-left-color: var(--cat-technology); }
-.border-l-health { border-left-color: var(--cat-health); }
+.btn-primary:hover {
+  background: var(--brand-dark);
+}
 
-/* Category backgrounds */
 .bg-business { background-color: var(--cat-business); }
 .bg-politics { background-color: var(--cat-politics); }
 .bg-trending { background-color: var(--cat-trending); }
@@ -133,3 +143,37 @@ button.btn-primary:hover {
 .bg-entertainment { background-color: var(--cat-entertainment); }
 .bg-technology { background-color: var(--cat-technology); }
 .bg-health { background-color: var(--cat-health); }
+.bg-brand { background-color: var(--brand); }
+
+@keyframes ticker-scroll {
+  0%   { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.ticker-track {
+  display: flex;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ticker-content {
+  animation: ticker-scroll 28s linear infinite;
+  padding-right: 80px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 400;
+  color: #FFFFFF;
+}
+
+.ticker-label {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #FFFFFF;
+  background: rgba(0,0,0,0.25);
+  padding: 0 12px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}

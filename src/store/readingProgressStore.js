@@ -44,7 +44,7 @@ export const useReadingProgressStore = create(
       },
     }),
     {
-      name: 'pulse_reading_progress', // name of item in the storage (must be unique)
+      name: 'taarifa_reading_progress', // name of item in the storage (must be unique)
     }
   )
 );

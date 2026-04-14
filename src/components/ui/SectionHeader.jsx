@@ -1,27 +1,15 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
-const SectionHeader = ({ title, category }) => {
+const SectionHeader = ({ title, category, href }) => {
   const safeCategory = category ? category.toLowerCase().trim() : 'brand';
   
   return (
-    <div style={{
-      display: 'flex',
-      alignItems: 'center',
-      marginBottom: '1.5rem',
-      paddingLeft: '1rem',
-      borderLeft: `6px solid var(--cat-${safeCategory}, var(--brand))`
-    }}>
-      <h2 style={{
-        fontFamily: 'var(--font-mono)',
-        textTransform: 'uppercase',
-        fontSize: '1.25rem',
-        fontWeight: '700',
-        color: 'var(--text)',
-        letterSpacing: '0.05em',
-        margin: 0
-      }}>
-        {title}
-      </h2>
+    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
+      <div style={{ width: '8px', height: '32px', backgroundColor: `var(--cat-${safeCategory}, var(--brand))` }}></div>
+      <h2 className="heading-xl" style={{ margin: 0, textTransform: 'uppercase', letterSpacing: '-0.02em' }}>{title}</h2>
+      <div style={{ flex: 1, height: '1px', backgroundColor: 'var(--border)' }}></div>
+      {href && <Link to={href} className="caption" style={{ fontWeight: 600, color: 'var(--brand)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>SEE ALL &rarr;</Link>}
     </div>
   );
 };

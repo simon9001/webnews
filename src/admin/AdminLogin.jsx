@@ -7,7 +7,7 @@ const AdminLogin = ({ onLogin }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (password === 'admin123') {
-      localStorage.setItem('pulse_admin_authed', 'true');
+      localStorage.setItem('taarifa_admin_authed', 'true');
       onLogin();
     } else {
       setError(true);
@@ -18,7 +18,7 @@ const AdminLogin = ({ onLogin }) => {
   return (
     <div className="login-wrapper">
       <div className="login-card">
-        <h1 className="login-logo">PULSE</h1>
+        <h1 className="login-logo" style={{ color: 'var(--brand)', marginBottom: '0' }}>TAARIFA</h1>
         <p className="login-sub">Newsroom Administration</p>
 
         <form onSubmit={handleSubmit} className="login-form">
@@ -66,7 +66,7 @@ const AdminLogin = ({ onLogin }) => {
           font-family: var(--font-heading);
           font-size: 3rem;
           font-weight: 900;
-          color: var(--text);
+          color: var(--brand);
           margin-bottom: 0.5rem;
         }
 

@@ -1,14 +1,17 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import TaarifalLogo from '../ui/TaarifalLogo';
 
 const Footer = () => {
   return (
     <footer className="footer">
       <div className="container footer-container">
         <div className="footer-brand">
-          <h2 className="footer-logo">PULSE</h2>
+          <Link to="/" className="footer-logo">
+            <TaarifalLogo variant="dark" size="lg" />
+          </Link>
           <p className="footer-tagline">
-            Uncompromising journalism. The pulse of the world, delivered daily.
+            Uncompromising journalism. The taarifa of the world, delivered daily.
           </p>
         </div>
         
@@ -35,7 +38,7 @@ const Footer = () => {
       </div>
       <div className="footer-bottom">
         <div className="container">
-          &copy; {new Date().getFullYear()} PULSE Media Group. All rights reserved.
+          &copy; {new Date().getFullYear()} TAARIFA Media Group. All rights reserved.
         </div>
       </div>
 

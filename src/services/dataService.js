@@ -1,6 +1,6 @@
 import rawArticles from '../data/articles.json';
 
-const STORAGE_KEY = 'pulse_articles';
+const STORAGE_KEY = 'taarifa_articles';
 
 export const dataService = {
   /**

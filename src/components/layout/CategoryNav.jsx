@@ -60,18 +60,17 @@ const CategoryNav = () => {
         .nav-link {
           display: inline-block;
           padding: 1rem 0;
-          font-family: var(--font-mono);
+          font-family: var(--font-ui);
           font-size: 0.875rem;
           font-weight: 700;
           text-transform: uppercase;
-          color: var(--text);
+          color: #AAAAAA;
           position: relative;
-          opacity: 0.8;
-          transition: opacity 0.2s ease;
+          transition: color 0.2s ease;
         }
 
         .nav-link:hover {
-          opacity: 1;
+          color: #FFFFFF;
         }
 
         .nav-link::after {
@@ -80,14 +79,15 @@ const CategoryNav = () => {
           bottom: -2px; /* cover the border-bottom of the nav */
           left: 0;
           width: 100%;
-          height: 4px;
-          background-color: var(--brand);
+          height: 2px;
+          background-color: #C8102E;
           transform: scaleX(0);
           transition: transform 0.2s ease;
+          transform-origin: center;
         }
 
         .nav-link.active {
-          opacity: 1;
+          color: #C8102E;
         }
 
         .nav-link.active::after {

@@ -4,6 +4,7 @@ import { Menu, X, Search } from 'lucide-react';
 import { useUiStore } from '../../store/uiStore';
 import DarkModeToggle from '../ui/DarkModeToggle';
 import CategoryNav from './CategoryNav';
+import TaarifalLogo from '../ui/TaarifalLogo';
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -11,14 +12,14 @@ const Header = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
+      setIsScrolled(window.scrollY > 60);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
-    <header className={`header-wrapper ${isScrolled ? 'scrolled' : ''}`}>
+    <header className={`header-wrapper ${isScrolled ? 'header--compact' : ''}`}>
       <div className="header-top">
         <div className="container header-container">
           {/* Mobile Hamburger */}
@@ -28,7 +29,7 @@ const Header = () => {
 
           {/* Logo */}
           <Link to="/" className="logo-link">
-            <h1 className="logo-text">PULSE</h1>
+            <TaarifalLogo variant="dark" size="md" />
           </Link>
 
           {/* Right Actions */}
@@ -56,14 +57,14 @@ const Header = () => {
         }
 
         .header-top {
-          background-color: #0c0c0c;
+          background-color: #0D0D0D;
           color: #ffffff;
-          padding: 1.5rem 0;
+          padding: 16px 0;
           transition: padding 0.3s ease;
         }
 
-        .header-wrapper.scrolled .header-top {
-          padding: 0.75rem 0;
+        .header-wrapper.header--compact .header-top {
+          padding: 10px 0;
         }
 
         .header-container {
@@ -72,18 +73,15 @@ const Header = () => {
           justify-content: space-between;
         }
 
-        .logo-text {
-          font-family: var(--font-heading);
-          font-size: 2.5rem;
-          font-weight: 900;
-          color: #ffffff;
-          letter-spacing: -0.05em;
-          margin: 0;
-          transition: font-size 0.3s ease;
+        .logo-link {
+          display: inline-flex;
+          align-items: center;
+          transition: transform 0.2s ease;
+          transform-origin: left center;
         }
 
-        .header-wrapper.scrolled .logo-text {
-          font-size: 1.75rem;
+        .header-wrapper.header--compact .logo-link {
+          transform: scale(0.85);
         }
 
         .mobile-menu-btn {

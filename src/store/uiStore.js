@@ -38,7 +38,7 @@ export const useUiStore = create(
       toggleSidebar: () => set((state) => ({ sidebarOpen: !state.sidebarOpen })),
     }),
     {
-      name: 'pulse_ui_prefs',
+      name: 'taarifa_ui_prefs',
       partialize: (state) => ({ 
         darkMode: state.darkMode, 
         breakingNewsTicker: state.breakingNewsTicker 

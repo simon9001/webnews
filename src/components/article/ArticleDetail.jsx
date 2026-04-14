@@ -113,7 +113,7 @@ const ArticleDetail = ({ article, relatedArticles = [], trendingArticles = [] })
                 <div className="author-avatar">{article.author.charAt(0)}</div>
                 <div className="author-details">
                   <strong>{article.author}</strong>
-                  <p className="caption">Staff Writer for PULSE Covering {article.category}</p>
+                  <p className="caption">Staff Writer for TAARIFA Covering {article.category}</p>
                 </div>
               </div>
             </div>

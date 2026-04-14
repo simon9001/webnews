@@ -37,8 +37,8 @@ const ReadingProgress = ({ articleId }) => {
           top: 0;
           left: 0;
           height: 4px;
-          background-color: var(--brand);
-          z-index: 1000;
+          background-color: var(--progress-bar);
+          z-index: 100;
           transition: width 0.1s ease-out;
         }
       `}</style>
