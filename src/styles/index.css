@@ -1,0 +1,135 @@
+@import './typography.css';
+
+:root {
+  --brand: #C8102E;
+  --dark: #0D0D0D;
+  --mid: #1A1A2E;
+  --light: #F5F5F0;
+  --accent: #F4A300;
+  --muted: #6B6B6B;
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --text: #111111;
+  --border: #EAEAEA;
+  --shadow: rgba(0, 0, 0, 0.05) 0px 4px 12px;
+
+  /* Category Colors */
+  --cat-business: #0057A8;
+  --cat-politics: #C8102E;
+  --cat-trending: #F4A300;
+  --cat-sports: #00843D;
+  --cat-entertainment: #8B2FC9;
+  --cat-technology: #00A3A1;
+  --cat-health: #E84E0F;
+}
+
+[data-theme='dark'] {
+  --bg: #0D0D0D;
+  --surface: #1A1A1A;
+  --text: #E8E8E8;
+  --muted: #9A9A9A;
+  --border: #2A2A2A;
+  --shadow: rgba(0, 0, 0, 0.5) 0px 4px 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Source Serif 4', serif;
+  line-height: var(--lh-body);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+ul {
+  list-style: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Base Layout utility */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 2rem;
+  }
+}
+
+/* Utility Classes */
+.card-lift {
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.text-brand { color: var(--brand); }
+.text-muted { color: var(--muted); }
+.bg-brand { background-color: var(--brand); }
+
+/* Common UI */
+button.btn-primary {
+  background: var(--brand);
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: var(--text-md);
+  text-transform: uppercase;
+  border-radius: 4px;
+}
+button.btn-primary:hover {
+  background: #a30c25;
+}
+
+/* Category borders */
+.border-l-business { border-left-color: var(--cat-business); }
+.border-l-politics { border-left-color: var(--cat-politics); }
+.border-l-trending { border-left-color: var(--cat-trending); }
+.border-l-sports { border-left-color: var(--cat-sports); }
+.border-l-entertainment { border-left-color: var(--cat-entertainment); }
+.border-l-technology { border-left-color: var(--cat-technology); }
+.border-l-health { border-left-color: var(--cat-health); }
+
+/* Category backgrounds */
+.bg-business { background-color: var(--cat-business); }
+.bg-politics { background-color: var(--cat-politics); }
+.bg-trending { background-color: var(--cat-trending); }
+.bg-sports { background-color: var(--cat-sports); }
+.bg-entertainment { background-color: var(--cat-entertainment); }
+.bg-technology { background-color: var(--cat-technology); }
+.bg-health { background-color: var(--cat-health); }
